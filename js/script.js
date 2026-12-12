@@ -27,8 +27,9 @@ document.querySelector(".current-year").innerHTML = currentYear;
 const inclementWeatherDate = "November 4, 2025";
 const holidays = {
   thanksgiving: [`November 26, ${currentYear}`, `November 27, ${currentYear}`],
-  christmas: [`December 25, ${currentYear}`, `January 5, ${currentYear + 1}`],
+  christmas: [`December 25, ${currentYear}`, `December 26, ${currentYear}`],
   independence: [`July 4, ${currentYear}`, `July 4, ${currentYear}`],
+  newYears: [`January 1, ${currentYear}`],
 };
 const tgEarlyDate = getEarlyDate("thanksgiving");
 const xmasEarlyDate = getEarlyDate("christmas");
@@ -59,7 +60,7 @@ if (formatDate(today) === formatDate(new Date(inclementWeatherDate))) {
 } else if (today >= tgEarlyDate && today <= new Date(holidays.thanksgiving[1])) {
   setHolidayMessage("thanksgiving", "Thanksgiving");
 } else if (today >= xmasEarlyDate && today <= new Date(holidays.christmas[1])) {
-  setHolidayMessage("christmas", "Christmas and floor repairs", "We wish you a safe and happy holiday season!");
+  setHolidayMessage("christmas", "Christmas", "We will also be closing at 5:00 p.m. on December 24. We wish you a safe and happy holiday season!");
 } else if (today >= indEarlyDate && (today <= new Date(holidays.independence[1]) || holidays.independence.length === 1)) {
   setHolidayMessage("independence", "Independence Day");
 }
