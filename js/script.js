@@ -29,11 +29,12 @@ const holidays = {
   thanksgiving: [`November 26, ${currentYear}`, `November 27, ${currentYear}`],
   christmas: [`December 25, ${currentYear}`, `December 26, ${currentYear}`],
   independence: [`July 4, ${currentYear}`, `July 4, ${currentYear}`],
-  newYears: [`January 1, ${currentYear}`],
+  newYears: [`January 1, 2027`, `January 1, 2027`],
 };
 const tgEarlyDate = getEarlyDate("thanksgiving");
 const xmasEarlyDate = getEarlyDate("christmas");
 const indEarlyDate = getEarlyDate("independence");
+const nyEarlyDate = getEarlyDate("newYears");
 
 function formatDate(date) {
   return Intl.DateTimeFormat("en-US", {
@@ -50,7 +51,7 @@ function getEarlyDate(holiday) {
 function setHolidayMessage(holiday, reason, extraMessage) {
   banner.classList.add("active", holiday);
   document.querySelector(".banner-text").innerHTML =
-    `We will be closed ${holidays[holiday][1] ? `from ${holidays[holiday].join(" to ")}` : `on ${holidays[holiday][0]}`} for ${reason}. ${extraMessage ?? ""}`;
+    `We will be closed ${holidays[holiday][1] !== holidays[holiday][0] ? `from ${holidays[holiday].join(" to ")}` : `on ${holidays[holiday][0]}`} for ${reason}. ${extraMessage ?? ""}`;
   document.querySelector(".holiday-hours").innerHTML = `*Closed ${holidays[holiday].join(" to ")}`;
 }
 
@@ -63,6 +64,8 @@ if (formatDate(today) === formatDate(new Date(inclementWeatherDate))) {
   setHolidayMessage("christmas", "Christmas", "We will also be closing at 5:00 p.m. on December 24. We wish you a safe and happy holiday season!");
 } else if (today >= indEarlyDate && (today <= new Date(holidays.independence[1]) || holidays.independence.length === 1)) {
   setHolidayMessage("independence", "Independence Day");
+} else if (today >= nyEarlyDate && today <= new Date(holidays.newYears[1])) {
+  setHolidayMessage("newYears", "New Year's Day");
 }
 
 // change menu viewed
